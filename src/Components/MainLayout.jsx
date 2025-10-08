@@ -9,8 +9,8 @@ const MainLayout = () => {
   return (
     <div className=" flex flex-col h-[100vh] ">
       <Navbar></Navbar>
-      {/* <Banner></Banner> */}
-      <Outlet className="flex-1  "></Outlet>
+
+      <Outlet className="flex-1"></Outlet>
       <Footer></Footer>
     </div>
   );

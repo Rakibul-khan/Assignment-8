@@ -1,12 +1,13 @@
 import React from "react";
 import Navbar from "./Navbar";
 import Banner from "./Banner";
+import TrendingApps from "./TrendingApps";
 
 const Home = () => {
   return (
     <div>
-      <Navbar></Navbar>
       <Banner></Banner>
+      <TrendingApps></TrendingApps>
     </div>
   );
 };

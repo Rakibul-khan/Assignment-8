@@ -1,17 +1,18 @@
 import React from "react";
 import DownloadIcon from "../assets/downloadsIcon.png";
 import StarIcon from "../assets/starIcon.png";
+import { NavLink } from "react-router";
 
 const AppsCard = ({ app }) => {
-  const { title, downloads, ratingAvg } = app;
+  const { title, downloads, ratingAvg, image } = app;
+  // console.log(image);
   return (
-    <div className="card bg-base-100  shadow-sm">
+    <NavLink
+      to={`/appdetails/${app.id}`}
+      className="card bg-base-100  shadow-sm"
+    >
       <figure className="p-3 ">
-        <img
-          src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
-          alt="Shoes"
-          className="rounded-xl"
-        />
+        <img src={image} alt="" className="rounded-xl " />
       </figure>
       <div className="card-body items-center text-center">
         <h2 className="card-title">{title}</h2>
@@ -26,7 +27,7 @@ const AppsCard = ({ app }) => {
           </h1>
         </div>
       </div>
-    </div>
+    </NavLink>
   );
 };
 

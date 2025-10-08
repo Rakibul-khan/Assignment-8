@@ -3,27 +3,32 @@ import useApps from "../Hooks/useApps";
 import AppsCard from "./AppsCard";
 
 const Apps = () => {
-  const useApp = useApps();
   const [searchItem, setSearchItem] = useState("");
-  const searchTerm = searchItem.trim().toLocaleLowerCase();
-
-  const handleSearch = (e) => {
-    console.log(e.target.value);
+  const { apps } = useApps();
+  const handleOnSearch = (e) => {
+    setSearchItem(e.target.value);
   };
+  const search = searchItem.trim().toLocaleLowerCase();
+  const searchProducts = search
+    ? apps.filter((app) => app.title.toLocaleLowerCase().includes(search))
+    : apps;
+
   return (
-    <div>
-      <h1 className="font-semibold text-4xl text-center mt-5">
+    <div className="bg-[#f8f8f8]">
+      <h1 className="font-bold text-4xl text-center mt-5">
         Our All Applications
       </h1>
       <p className="text-gray-500 text-center my-2">
         Explore All Apps on the Market developed by us. We code for Millions
       </p>
 
-      <div className="flex justify-between w-11/12 mx-auto items-center">
-        <h1 className="font-semibold text-lg">()Apps Found</h1>
+      <div className="flex justify-between w-11/12 mx-auto items-center py-4">
+        <h1 className="font-semibold text-lg">
+          ({searchProducts.length}) Apps Found
+        </h1>
         <label
           defaultValue={searchItem}
-          onChange={handleSearch}
+          onChange={handleOnSearch}
           className="input"
         >
           <svg
@@ -46,7 +51,7 @@ const Apps = () => {
         </label>
       </div>
       <div className="grid grid-cols-4 gap-3 w-11/12 mx-auto">
-        {useApp.apps.map((app) => (
+        {searchProducts.map((app) => (
           <AppsCard key={app.id} app={app}></AppsCard>
         ))}
       </div>

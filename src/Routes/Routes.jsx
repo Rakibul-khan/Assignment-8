@@ -7,6 +7,7 @@ import MainLayout from "../Components/MainLayout";
 import TrendingApps from "../Components/TrendingApps";
 import ErrorPage from "../Components/ErrorPage";
 import Banner from "../Components/Banner";
+import AppDetails from "../Components/AppDetails";
 
 const router = createBrowserRouter([
   {
@@ -16,11 +17,12 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        Component: TrendingApps,
+        Component: Home,
         loader: () => fetch("/Apps.json"),
       },
-      { path: "/apps", Component: Apps, loader: () => fetch("Apps.json") },
+      { path: "/apps", Component: Apps },
       { path: "/installation", Component: Installation },
+      { path: "/appdetails/:id", Component: AppDetails },
     ],
   },
 ]);
