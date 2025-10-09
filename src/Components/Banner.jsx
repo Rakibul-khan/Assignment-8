@@ -15,7 +15,7 @@ const Banner = () => {
             </span>{" "}
             <span className="font-bold text-5xl">Apps</span>
           </h1>
-          <p className="text-gray-600 text-[18px] md:w-[900px] my-6 ">
+          <p className="text-gray-600 text-[18px] p-3 md:w-[900px] my-6 ">
             At HERO.IO, we craft innovative apps designed to make everyday life
             simpler, smarter, and more exciting.Our goal is to turn your ideas
             into digital experiences that truly make an impact

@@ -18,7 +18,7 @@ const Apps = () => {
       <h1 className="font-bold text-4xl text-center mt-5">
         Our All Applications
       </h1>
-      <p className="text-gray-500 text-center my-2">
+      <p className="text-gray-500 text-center px-2 md:px-0 my-2">
         Explore All Apps on the Market developed by us. We code for Millions
       </p>
 
@@ -50,7 +50,7 @@ const Apps = () => {
           <input type="search" required placeholder="Search" />
         </label>
       </div>
-      <div className="grid grid-cols-4 gap-3 w-11/12 mx-auto">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 w-11/12 mx-auto">
         {searchProducts.map((app) => (
           <AppsCard key={app.id} app={app}></AppsCard>
         ))}
