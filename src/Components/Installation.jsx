@@ -29,14 +29,15 @@ const Installation = () => {
       <h1 className="font-semibold text-4xl text-center my-4">
         Your Installed Apps
       </h1>
-      <div className="flex justify-between w-11/12 mx-auto my-4 items-center">
-        <h1 className="font-semibold text-xl">
+      <div className="flex flex-col md:flex-row justify-between w-11/12 mx-auto my-4 items-center">
+        <h1 className="font-semibold text-xl mb-2">
           {installApp.length} Apps found
         </h1>
         <h1 className="font-semibold text-xl">
           {" "}
           {installApp.length == 0 ? "You don't have any installed app" : ""}
         </h1>
+
         <label className="px-3 py-2 border-2 rounded-lg">
           <select
             className="outline-none"

@@ -20,7 +20,7 @@ const router = createBrowserRouter([
         Component: Home,
         loader: () => fetch("/Apps.json"),
       },
-      { path: "/apps", Component: Apps },
+      { path: "/apps/", Component: Apps },
       { path: "/installation", Component: Installation },
       { path: "/appdetails/:id", Component: AppDetails },
     ],

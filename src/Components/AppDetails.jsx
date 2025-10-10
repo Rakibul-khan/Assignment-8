@@ -56,7 +56,7 @@ const AppDetails = () => {
             <div>
               <img className="w-10 object-cover" src={DownloadIcons} alt="" />
               <h1>Downloads</h1>
-              <p className="font-bold text-3xl">{findApp.downloads}</p>
+              <p className="font-bold text-3xl">{findApp.downloads}B+</p>
             </div>
             <div>
               <img className="w-10" src={StarIcon} alt="" />

@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import useApps from "../Hooks/useApps";
 import AppsCard from "./AppsCard";
+import { useParams } from "react-router";
 
 const Apps = () => {
+  const params = useParams();
   const [searchItem, setSearchItem] = useState("");
   const { apps } = useApps();
   const handleOnSearch = (e) => {
