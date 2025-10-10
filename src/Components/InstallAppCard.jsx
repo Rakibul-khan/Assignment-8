@@ -1,14 +1,14 @@
 import downloadIcon from "../assets/downloadsIcon.png";
 import starIcon from "../assets/starIcon.png";
 
-const InstallAppCard = ({ app, installApp, setInstallApp }) => {
+const InstallAppCard = ({ app, setInstallApp }) => {
   const handleUninstall = () => {
-    const removeInstallApp = installApp.filter((a) => a.id !== app.id);
-    // console.log(removeInstallApp);
-    const findRemoveItem = removeInstallApp.find((f) => f.id == app.id);
-    console.log(findRemoveItem);
-    alert("uninstall successfully");
+    const removeApp = JSON.parse(localStorage.getItem("install"));
+    const filterApp = removeApp.filter((p) => p.id !== app.id);
+    localStorage.setItem("install", JSON.stringify(filterApp));
+    setInstallApp(filterApp);
   };
+
   return (
     <div
       className="w-11/12
@@ -28,7 +28,7 @@ const InstallAppCard = ({ app, installApp, setInstallApp }) => {
             <div className="flex">
               <span className="text-[#00d390] flex gap-2">
                 <img src={downloadIcon} alt="" />
-                <span>{app.downloads}</span>
+                <span>{app.downloads}B+</span>
               </span>
               <span className="mx-3 text-[#ff8811] flex gap-2">
                 <img src={starIcon} alt="" />
